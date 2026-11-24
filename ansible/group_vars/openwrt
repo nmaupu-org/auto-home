@@ -332,17 +332,24 @@ firewall_adguardhome:
     - 0.0.0.0
   dnsmasq_port: 5454
   rate_limit: 0
-  upstream_mode: fastest_addr
+  upstream_mode: load_balance
   log_file: /tmp/adg.log
+  # Quad9 refuses French clients since 2026-11-24
+  # (EDE 18 "Service unavailable due to French legal constraints").
   upstream_dns:
-    - https://dns10.quad9.net:443/dns-query
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
     - '[/home.fossar.net/]127.0.0.1:5454'
     - '[//]127.0.0.1:5454'
+  # Only used to resolve DoH upstream hostnames: must be plain IPs and must not
+  # depend on the upstream provider itself.
   bootstrap_dns:
-    - 9.9.9.10
-    - 149.112.112.10
-    - 2620:fe::10
-    - 2620:fe::fe:10
+    - 1.1.1.1
+    - 8.8.8.8
+    - 2606:4700:4700::1111
+    - 2606:4700:4700::1001
+    - 2001:4860:4860::8888
+    - 2001:4860:4860::8844
   user_rules:
     - "@@||amplitude.com^$client='192.168.12.39'"
     - "||m.media-amazon.com^$client='192.168.12.221'"
