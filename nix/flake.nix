@@ -2,16 +2,18 @@
   description = "Home NixOS configurations";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     sops-nix = {
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, sops-nix, nixos-hardware }:
+  outputs = { self, nixpkgs, sops-nix, nixos-hardware }:
   let
     constants = {
       network = {
@@ -28,7 +30,7 @@
   in {
     nixosConfigurations.nas = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit nixpkgs-unstable constants; };
+      specialArgs = { inherit constants; };
       modules = [
         sops-nix.nixosModules.sops
         ./hosts/nas/configuration.nix
@@ -37,7 +39,7 @@
 
     nixosConfigurations.iot = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit nixpkgs-unstable constants; };
+      specialArgs = { inherit constants; };
       modules = [
         sops-nix.nixosModules.sops
         ./hosts/iot/configuration.nix
@@ -46,7 +48,7 @@
 
     nixosConfigurations.worker1 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit nixpkgs-unstable constants; };
+      specialArgs = { inherit constants; };
       modules = [
         sops-nix.nixosModules.sops
         ./hosts/worker1/configuration.nix
@@ -55,7 +57,7 @@
 
     nixosConfigurations.worker2 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit nixpkgs-unstable constants; };
+      specialArgs = { inherit constants; };
       modules = [
         sops-nix.nixosModules.sops
         ./hosts/worker2/configuration.nix
@@ -64,7 +66,7 @@
 
     nixosConfigurations.bastion = nixpkgs.lib.nixosSystem {
       system = "aarch64-linux";
-      specialArgs = { inherit nixpkgs-unstable constants; };
+      specialArgs = { inherit constants; };
       modules = [
         sops-nix.nixosModules.sops
         nixos-hardware.nixosModules.raspberry-pi-4

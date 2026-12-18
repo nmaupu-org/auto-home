@@ -1,16 +1,14 @@
-{ pkgs, nixpkgs-unstable, ... }:
+{ pkgs, ... }:
 
 let
-  unstable = import nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
-
-  # Stock netdata from nixpkgs-unstable: free, so it is in cache.nixos.org (no local compile).
+  # Stock netdata from nixpkgs: free, so it is in cache.nixos.org (no local compile).
   # We do NOT use `withCloudUi = true` / `netdataCloud`: it makes the package unfree (ncul1),
   # which Hydra never builds, forcing a full compile on every host.
-  netdataPkg = unstable.netdata;
+  netdataPkg = pkgs.netdata;
 
   # Netdata v2+ dashboard (closed-source static web UI) fetched separately instead.
   # Same pinned tarball nixpkgs uses for `withCloudUi`. To update, copy url/hash from
-  # nixpkgs-unstable: pkgs/tools/system/netdata/default.nix (`dashboardPath = fetchzip { ... }`).
+  # nixpkgs: pkgs/tools/system/netdata/default.nix (`dashboardPath = fetchzip { ... }`).
   dashboard = pkgs.fetchzip {
     url = "https://web.archive.org/web/20261109003701if_/https://app.netdata.cloud/agent.tar.gz";
     hash = "sha256-hA2ynyctynIJXyZFlcTtbm2sIVnMc87x+UMomMX0MvE=";
