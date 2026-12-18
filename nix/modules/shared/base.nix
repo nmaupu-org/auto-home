@@ -39,7 +39,7 @@
       '')
     ];
 
-    services.journald.extraConfig = "Storage=persistent\n";
+    services.journald.settings.Journal.Storage = "persistent";
 
     # Capture kernel crash dumps into /var/crash for post-mortem analysis
     boot.crashDump.enable = true;
