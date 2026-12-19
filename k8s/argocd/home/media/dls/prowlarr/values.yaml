@@ -52,6 +52,9 @@ workload:
       containers:
         main:
           primary: true
+          env:
+            # Work around C411 HTTP/2 COMPRESSION_ERROR (Prowlarr #2895).
+            DOTNET_SYSTEM_NET_HTTP_SOCKETSHTTPHANDLER_HTTP2SUPPORT: "0"
           probes:
             liveness:
               enabled: true
