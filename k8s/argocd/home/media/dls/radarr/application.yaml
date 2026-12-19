@@ -11,7 +11,7 @@ spec:
   sources:
     - chart: radarr
       repoURL: oci.trueforge.org/truecharts
-      targetRevision: 29.1.5
+      targetRevision: 30.3.0
       helm:
         releaseName: radarr
         valueFiles:
