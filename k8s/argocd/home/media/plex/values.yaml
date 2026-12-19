@@ -48,16 +48,18 @@ ingress:
         certificateIssuer: google-dns-issuer-prod
         enabled: true
       traefik:
-        allowCors: false
         enabled: true
         entrypoints:
           - websecure
+        middlewares:
+          - name: chain-basic
+            namespace: ingress-controller
+            expandObjectName: false
 
 global:
   traefik:
-    fixedMiddlewares:
-      - name: chain-basic
-        namespace: ingress-controller
+    # Drop the default tc-basic-secure-headers middleware, chain-basic is used instead
+    commonMiddlewares: []
 
 plex:
   additionalAdvertiseURL: https://plex.home.fossar.net:443
