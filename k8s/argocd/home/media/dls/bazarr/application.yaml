@@ -11,7 +11,7 @@ spec:
   sources:
     - chart: bazarr
       repoURL: oci.trueforge.org/truecharts
-      targetRevision: 26.1.4
+      targetRevision: 27.2.1
       helm:
         releaseName: bazarr
         valueFiles:
