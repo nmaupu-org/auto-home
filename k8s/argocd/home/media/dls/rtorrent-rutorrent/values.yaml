@@ -31,15 +31,6 @@ ingress:
         enabled: true
         entrypoints:
           - websecure
-        middlewares:
-          - name: chain-basic
-            namespace: ingress-controller
-            expandObjectName: false
-
-global:
-  traefik:
-    # Drop the default tc-basic-secure-headers middleware, chain-basic is used instead
-    commonMiddlewares: []
 
 metrics:
   main:
