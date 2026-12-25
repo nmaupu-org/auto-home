@@ -62,6 +62,14 @@ workload:
         role: nas
       containers:
         main:
+          env:
+            # Nightly loudness analysis (ffmpeg loudnorm) burned
+            # ~1.7 cores 03:00-06:00 on a ~1900-item backlog; long
+            # 4K remuxes hit the 3h timeout and retried forever.
+            # Trade-off: no "Normalize Loudness" for movies/TV
+            # (Boost Dialog still works). Applied at startup
+            # by the image entrypoint (PLEX_PREFERENCE_*=Key=Value).
+            PLEX_PREFERENCE_LOUDNESS: "LoudnessAnalysisBehavior=never"
           securityContext:
             runAsUser: 1001
             runAsGroup: 1001
