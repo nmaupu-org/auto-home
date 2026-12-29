@@ -1,5 +1,23 @@
-GOOGLE_PROJECT_ID ?= my-project
-EMAIL_ADDRESS     ?= $(USER)@gmail.com
+.DEFAULT_GOAL := all
+
+# GOOGLE_PROJECT_ID = kube-99d1265f
+# EMAIL_ADDRESS = nic****@n**-s********.fr
+
+# Validate the selected tasks before any prerequisite can touch the cluster.
+requested_goals := $(or $(MAKECMDGOALS),$(.DEFAULT_GOAL))
+deploy_goals := all argocd cert-manager
+
+ifneq ($(filter $(deploy_goals) google-key.json,$(requested_goals)),)
+ifeq ($(strip $(GOOGLE_PROJECT_ID)),)
+$(error GOOGLE_PROJECT_ID is required; set it to the Google Cloud project hosting the DNS zone)
+endif
+endif
+
+ifneq ($(filter $(deploy_goals),$(requested_goals)),)
+ifeq ($(strip $(EMAIL_ADDRESS)),)
+$(error EMAIL_ADDRESS is required; set it to the ACME account email address)
+endif
+endif
 
 .PHONY: all
 all: argocd
