@@ -91,6 +91,8 @@ workload:
           enabled: true
           type: init
           imageSelector: initImage
+          env:
+            HA_DB_URL: null
           command:
             - bash
             - /config/init/init.sh
@@ -105,8 +107,8 @@ securityContext:
 # Postgres removed: recorder now uses ephemeral SQLite on an emptyDir volume
 # (see persistence.recorder + recorder.yaml db_url above). Metrics are wiped
 # on pod restart/reschedule by design.
-cnpg:
-  main:
+dependencies:
+  postgresql:
     enabled: false
 
 persistence:
